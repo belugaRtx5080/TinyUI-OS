@@ -1,1 +1,1 @@
-const startButton = document.getElementById("start-btn");
+const StartButton = document.getElementById("start-btn");
