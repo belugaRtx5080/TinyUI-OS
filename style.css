@@ -1,3 +1,51 @@
+:root {
+  --desktop-bg: #1b4f9c;
+  --desktop-logo: rgba(255, 255, 255, 0.25);
+  --taskbar-bg: #1e1e1e;
+  --taskbar-border: #333333;
+  --btn-bg: #333333;
+  --btn-hover: #454545;
+  --btn-text: #ffffff;
+  --menu-bg: #f5f5f5;
+  --menu-title-bg: #e2e2e2;
+  --menu-title-text: #333333;
+  --menu-text: #111111;
+  --menu-border: #cccccc;
+  --win-bg: #ffffff;
+  --win-text: #111111;
+  --win-border: #222222;
+  --win-header-bg: #222222;
+  --win-header-text: #ffffff;
+  --input-bg: #ffffff;
+  --input-text: #111111;
+  --input-border: #cccccc;
+  --stats-color: #1b4f9c;
+}
+
+body.dark-theme {
+  --desktop-bg: radial-gradient(circle at 50% 45%, #1d3557 0%, #0d1b2a 100%);
+  --desktop-logo: rgba(255, 255, 255, 0.14);
+  --taskbar-bg: #161b22;
+  --taskbar-border: #30363d;
+  --btn-bg: #21262d;
+  --btn-hover: #30363d;
+  --btn-text: #f0f6fc;
+  --menu-bg: #161b22;
+  --menu-title-bg: #0d1117;
+  --menu-title-text: #8b949e;
+  --menu-text: #f0f6fc;
+  --menu-border: #30363d;
+  --win-bg: #161b22;
+  --win-text: #f0f6fc;
+  --win-border: #30363d;
+  --win-header-bg: #0d1117;
+  --win-header-text: #f0f6fc;
+  --input-bg: #0d1117;
+  --input-text: #f0f6fc;
+  --input-border: #30363d;
+  --stats-color: #58a6ff;
+}
+
 * {
   box-sizing: border-box;
   font-family: system-ui, -apple-system, sans-serif;
@@ -6,15 +54,14 @@
 body {
   margin: 0;
   overflow: hidden;
-  background-color: #0d1117;
 }
 
 #desktop {
   position: relative;
-  background: radial-gradient(circle at 50% 45%, #1d3557 0%, #0d1b2a 100%);
+  background: var(--desktop-bg);
   width: 100%;
   height: calc(100vh - 42px);
-  color: #f0f6fc;
+  color: #ffffff;
 }
 
 #desktop-logo {
@@ -26,15 +73,15 @@ body {
   font-size: 56px;
   font-weight: 700;
   letter-spacing: 3px;
-  color: rgba(255, 255, 255, 0.14);
+  color: var(--desktop-logo);
   user-select: none;
   pointer-events: none;
 }
 
 #taskbar {
   height: 42px;
-  background-color: #161b22;
-  border-top: 1px solid #30363d;
+  background-color: var(--taskbar-bg);
+  border-top: 1px solid var(--taskbar-border);
   display: flex;
   align-items: center;
   padding: 0 10px;
@@ -45,20 +92,18 @@ body {
 #system-btn {
   height: 30px;
   padding: 0 14px;
-  background-color: #21262d;
-  color: #f0f6fc;
-  border: 1px solid #30363d;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--taskbar-border);
   border-radius: 6px;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
 }
 
 #start-btn:hover,
 #system-btn:hover {
-  background-color: #30363d;
-  border-color: #8b949e;
+  background-color: var(--btn-hover);
 }
 
 #task-list {
@@ -72,18 +117,16 @@ body {
 .task-item {
   height: 30px;
   padding: 0 12px;
-  background-color: #161b22;
-  color: #8b949e;
-  border: 1px solid #30363d;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--taskbar-border);
   border-radius: 6px;
   cursor: pointer;
   font-size: 12px;
-  transition: all 0.15s;
 }
 
 .task-item:hover {
-  background-color: #21262d;
-  color: #f0f6fc;
+  background-color: var(--btn-hover);
 }
 
 .task-active {
@@ -98,11 +141,11 @@ body {
   bottom: 6px;
   left: 10px;
   width: 220px;
-  background-color: #161b22;
-  color: #f0f6fc;
-  border: 1px solid #30363d;
+  background-color: var(--menu-bg);
+  color: var(--menu-text);
+  border: 1px solid var(--menu-border);
   border-radius: 8px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -115,34 +158,32 @@ body {
 }
 
 .start-menu-title {
-  padding: 10px 12px;
-  background-color: #0d1117;
+  padding: 9px 12px;
+  background-color: var(--menu-title-bg);
   font-weight: 600;
   font-size: 12px;
-  letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #8b949e;
-  border-bottom: 1px solid #30363d;
+  color: var(--menu-title-text);
+  border-bottom: 1px solid var(--menu-border);
 }
 
 .sys-stats {
   padding: 8px 12px;
   font-family: monospace;
   font-size: 11px;
-  color: #58a6ff;
-  background-color: #0d1117;
-  border-bottom: 1px solid #30363d;
+  color: var(--stats-color);
+  background-color: var(--menu-title-bg);
+  border-bottom: 1px solid var(--menu-border);
 }
 
 .menu-item {
   background: transparent;
-  color: #f0f6fc;
+  color: var(--menu-text);
   border: none;
   text-align: left;
   padding: 10px 14px;
   font-size: 13px;
   cursor: pointer;
-  transition: background-color 0.12s;
 }
 
 .menu-item:hover {
@@ -152,30 +193,30 @@ body {
 
 .menu-danger:hover {
   background-color: #da3633;
+  color: #ffffff;
 }
 
 .window {
   position: absolute;
-  background-color: #161b22;
-  color: #f0f6fc;
-  border: 1px solid #30363d;
+  background-color: var(--win-bg);
+  color: var(--win-text);
+  border: 1px solid var(--win-border);
   border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
 .window-active {
-  border-color: #388bfd;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  border-color: #1f6feb;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
 }
 
 .window-header {
   height: 32px;
-  background-color: #0d1117;
-  border-bottom: 1px solid #30363d;
-  color: #f0f6fc;
+  background-color: var(--win-header-bg);
+  color: var(--win-header-text);
   padding: 0 10px;
   display: flex;
   justify-content: space-between;
@@ -203,7 +244,7 @@ body {
   height: 20px;
   border: none;
   border-radius: 4px;
-  color: #f0f6fc;
+  color: #ffffff;
   font-size: 13px;
   line-height: 1;
   cursor: pointer;
@@ -213,19 +254,19 @@ body {
 }
 
 .min-btn {
-  background-color: #21262d;
+  background-color: #444444;
 }
 
 .min-btn:hover {
-  background-color: #30363d;
+  background-color: #666666;
 }
 
 .close-btn {
-  background-color: #21262d;
+  background-color: #d9534f;
 }
 
 .close-btn:hover {
-  background-color: #da3633;
+  background-color: #c9302c;
 }
 
 .window-body {
@@ -233,15 +274,15 @@ body {
   display: flex;
   flex-direction: column;
   padding: 10px;
-  background-color: #161b22;
+  background-color: var(--win-bg);
 }
 
 .notes-area {
   width: 100%;
   height: 100%;
-  background-color: #0d1117;
-  color: #f0f6fc;
-  border: 1px solid #30363d;
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--input-border);
   border-radius: 6px;
   padding: 8px;
   font-size: 13px;
@@ -257,9 +298,9 @@ body {
   font-size: 18px;
   font-family: monospace;
   padding: 4px 10px;
-  background-color: #0d1117;
-  color: #f0f6fc;
-  border: 1px solid #30363d;
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--input-border);
   border-radius: 6px;
 }
 
@@ -273,14 +314,14 @@ body {
 .calc-btn {
   font-size: 15px;
   cursor: pointer;
-  border: 1px solid #30363d;
-  background-color: #21262d;
-  color: #f0f6fc;
+  border: 1px solid var(--input-border);
+  background-color: var(--menu-bg);
+  color: var(--win-text);
   border-radius: 6px;
 }
 
 .calc-btn:hover {
-  background-color: #30363d;
+  background-color: var(--menu-title-bg);
 }
 
 .ide-toolbar {
@@ -292,20 +333,21 @@ body {
 .ide-btn {
   padding: 5px 12px;
   cursor: pointer;
-  border: 1px solid #30363d;
-  background-color: #21262d;
-  color: #f0f6fc;
+  border: 1px solid var(--input-border);
+  background-color: var(--menu-bg);
+  color: var(--win-text);
   border-radius: 6px;
   font-size: 12px;
 }
 
 .ide-btn:hover {
-  background-color: #30363d;
+  background-color: var(--menu-title-bg);
 }
 
 .ide-run {
   background-color: #238636;
   border-color: #2ea043;
+  color: #ffffff;
 }
 
 .ide-run:hover {
@@ -314,12 +356,12 @@ body {
 
 .ide-editor {
   flex: 1;
-  background-color: #0d1117;
+  background-color: #1e1e1e;
   color: #e6edf3;
   font-family: monospace;
   font-size: 13px;
   padding: 8px;
-  border: 1px solid #30363d;
+  border: 1px solid var(--input-border);
   border-radius: 6px;
   resize: none;
   outline: none;
@@ -328,13 +370,13 @@ body {
 .ide-console {
   height: 48px;
   margin-top: 8px;
-  background-color: #0d1117;
-  color: #8b949e;
+  background-color: #111111;
+  color: #cccccc;
   font-family: monospace;
   font-size: 12px;
   padding: 6px 8px;
   overflow-y: auto;
-  border: 1px solid #30363d;
+  border: 1px solid var(--input-border);
   border-radius: 6px;
 }
 
@@ -342,13 +384,13 @@ body {
   font-family: monospace;
   font-size: 12px;
   margin-bottom: 6px;
-  color: #58a6ff;
+  color: var(--stats-color);
 }
 
 .bench-canvas {
   width: 100%;
   flex: 1;
-  border: 1px solid #30363d;
+  border: 1px solid var(--input-border);
   border-radius: 6px;
-  background-color: #0d1117;
+  background-color: #111111;
 }

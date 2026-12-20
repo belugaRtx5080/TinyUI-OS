@@ -13,6 +13,15 @@ function setActiveWindow(win, taskItem) {
   if (taskItem) taskItem.classList.add("task-active");
 }
 
+function toggleTheme() {
+  const isDark = document.body.classList.toggle("dark-theme");
+  localStorage.setItem("tinyui_theme", isDark ? "dark" : "light");
+}
+
+if (localStorage.getItem("tinyui_theme") === "dark") {
+  document.body.classList.add("dark-theme");
+}
+
 function createStartUI(text) {
   const existing = document.querySelector(".start-menu");
   closeAllMenus();
@@ -86,6 +95,15 @@ function createSystemUI() {
   stats.textContent = `DOM: ${domCount} | Wins: ${winCount} | ABI: ${abi}`;
   sysMenu.appendChild(stats);
 
+  const isDark = document.body.classList.contains("dark-theme");
+  const themeBtn = document.createElement("button");
+  themeBtn.textContent = isDark ? "Theme: Light" : "Theme: Dark";
+  themeBtn.classList.add("menu-item");
+  themeBtn.addEventListener("click", () => {
+    toggleTheme();
+    closeAllMenus();
+  });
+
   const benchBtn = document.createElement("button");
   benchBtn.textContent = "TinyBench (CPU & Render)";
   benchBtn.classList.add("menu-item");
@@ -113,6 +131,7 @@ function createSystemUI() {
     location.reload();
   });
 
+  sysMenu.appendChild(themeBtn);
   sysMenu.appendChild(benchBtn);
   sysMenu.appendChild(killBtn);
   sysMenu.appendChild(rebootBtn);
