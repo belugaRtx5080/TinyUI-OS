@@ -31,13 +31,35 @@ body {
   pointer-events: none;
 }
 
-
 #taskbar {
   height: 40px;
   background-color: #1e1e1e;
   display: flex;
   align-items: center;
   padding: 0 8px;
+}
+
+#task-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  overflow-x: auto;
+}
+
+.task-item {
+  height: 28px;
+  padding: 0 10px;
+  background-color: #333333;
+  color: white;
+  border: 1px solid #4c4c4c;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.task-item:hover {
+  background-color: #454545;
 }
 
 #start-btn {

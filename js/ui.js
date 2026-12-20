@@ -44,8 +44,6 @@ function createStartUI(text) {
   calcBtn.addEventListener("click", () => {
     if (typeof openCalculatorApp === "function") {
       openCalculatorApp();
-    } else {
-      console.error("openCalculatorApp not loaded");
     }
     closeAllMenus();
   });
@@ -74,14 +72,25 @@ function createSystemUI() {
   const winCount = document.querySelectorAll(".window").length;
   const stats = document.createElement("div");
   stats.classList.add("sys-stats");
-  stats.textContent = `DOM Nodes: ${domCount} | Windows: ${winCount}`;
+  stats.textContent = `DOM: ${domCount} | Wins: ${winCount} | ABI: ${TinyBridge.modules.compute}`;
   sysMenu.appendChild(stats);
+
+  const benchBtn = document.createElement("button");
+  benchBtn.textContent = "Run CPU Bench";
+  benchBtn.classList.add("menu-item");
+  benchBtn.addEventListener("click", () => {
+    const res = TinyBridge.runBenchmark(2000000);
+    const body = createWindow("CPU Benchmark", 280, 140);
+    body.textContent = `Backend: ${res.backend} | Time: ${res.timeMs} ms | Hash: ${res.result}`;
+    closeAllMenus();
+  });
 
   const killBtn = document.createElement("button");
   killBtn.textContent = "Kill All Windows";
   killBtn.classList.add("menu-item");
   killBtn.addEventListener("click", () => {
     document.querySelectorAll(".window").forEach((w) => w.remove());
+    document.getElementById("task-list").innerHTML = "";
     closeAllMenus();
   });
 
@@ -92,6 +101,7 @@ function createSystemUI() {
     location.reload();
   });
 
+  sysMenu.appendChild(benchBtn);
   sysMenu.appendChild(killBtn);
   sysMenu.appendChild(rebootBtn);
   desktop.appendChild(sysMenu);
@@ -99,12 +109,21 @@ function createSystemUI() {
 
 function createWindow(title, width = 320, height = 220) {
   const desktop = document.getElementById("desktop");
+  const taskList = document.getElementById("task-list");
 
   const win = document.createElement("div");
   win.classList.add("window");
   win.style.width = width + "px";
   win.style.height = height + "px";
   win.style.zIndex = ++topZIndex;
+
+  const taskItem = document.createElement("button");
+  taskItem.textContent = title;
+  taskItem.classList.add("task-item");
+  taskItem.addEventListener("click", () => {
+    win.style.zIndex = ++topZIndex;
+  });
+  taskList.appendChild(taskItem);
 
   win.addEventListener("mousedown", () => {
     win.style.zIndex = ++topZIndex;
@@ -147,6 +166,7 @@ function createWindow(title, width = 320, height = 220) {
   closeBtn.addEventListener("click", () => {
     document.removeEventListener("mousemove", onMouseMove);
     document.removeEventListener("mouseup", onMouseUp);
+    taskItem.remove();
     win.remove();
   });
 
