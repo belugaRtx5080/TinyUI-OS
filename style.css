@@ -13,6 +13,9 @@ body {
   background-color: #1e1e1e;
 }
 .start-menu {
+    position: absolute;
+    bottom: 0;
+    left: 0;
 height: 200px;
 background-color: #F0FFFF;
 width: 200px;
