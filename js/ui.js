@@ -1,7 +1,16 @@
 let topZIndex = 10;
+let windowOffset = 0;
 
 function closeAllMenus() {
   document.querySelectorAll(".start-menu, .system-menu").forEach((m) => m.remove());
+}
+
+function setActiveWindow(win, taskItem) {
+  document.querySelectorAll(".window").forEach((w) => w.classList.remove("window-active"));
+  document.querySelectorAll(".task-item").forEach((t) => t.classList.remove("task-active"));
+  win.style.zIndex = ++topZIndex;
+  win.classList.add("window-active");
+  if (taskItem) taskItem.classList.add("task-active");
 }
 
 function createStartUI(text) {
@@ -30,7 +39,7 @@ function createStartUI(text) {
   notesBtn.textContent = "Notes";
   notesBtn.classList.add("menu-item");
   notesBtn.addEventListener("click", () => {
-    const body = createWindow("Notes", 320, 220);
+    const body = createWindow("Notes", 340, 240);
     const area = document.createElement("textarea");
     area.classList.add("notes-area");
     area.placeholder = "Write your notes here...";
@@ -70,18 +79,20 @@ function createSystemUI() {
 
   const domCount = document.getElementsByTagName("*").length;
   const winCount = document.querySelectorAll(".window").length;
+  const abi = typeof TinyBridge !== "undefined" ? TinyBridge.modules.compute : "JS";
+
   const stats = document.createElement("div");
   stats.classList.add("sys-stats");
-  stats.textContent = `DOM: ${domCount} | Wins: ${winCount} | ABI: ${TinyBridge.modules.compute}`;
+  stats.textContent = `DOM: ${domCount} | Wins: ${winCount} | ABI: ${abi}`;
   sysMenu.appendChild(stats);
 
   const benchBtn = document.createElement("button");
-  benchBtn.textContent = "Run CPU Bench";
+  benchBtn.textContent = "TinyBench (CPU & Render)";
   benchBtn.classList.add("menu-item");
   benchBtn.addEventListener("click", () => {
-    const res = TinyBridge.runBenchmark(2000000);
-    const body = createWindow("CPU Benchmark", 280, 140);
-    body.textContent = `Backend: ${res.backend} | Time: ${res.timeMs} ms | Hash: ${res.result}`;
+    if (typeof openBenchmarkApp === "function") {
+      openBenchmarkApp();
+    }
     closeAllMenus();
   });
 
@@ -91,12 +102,13 @@ function createSystemUI() {
   killBtn.addEventListener("click", () => {
     document.querySelectorAll(".window").forEach((w) => w.remove());
     document.getElementById("task-list").innerHTML = "";
+    windowOffset = 0;
     closeAllMenus();
   });
 
   const rebootBtn = document.createElement("button");
   rebootBtn.textContent = "Reboot TinyUI OS";
-  rebootBtn.classList.add("menu-item");
+  rebootBtn.classList.add("menu-item", "menu-danger");
   rebootBtn.addEventListener("click", () => {
     location.reload();
   });
@@ -107,26 +119,32 @@ function createSystemUI() {
   desktop.appendChild(sysMenu);
 }
 
-function createWindow(title, width = 320, height = 220) {
+function createWindow(title, width = 340, height = 240) {
   const desktop = document.getElementById("desktop");
   const taskList = document.getElementById("task-list");
+
+  windowOffset = (windowOffset + 24) % 144;
 
   const win = document.createElement("div");
   win.classList.add("window");
   win.style.width = width + "px";
   win.style.height = height + "px";
-  win.style.zIndex = ++topZIndex;
+  win.style.left = (48 + windowOffset) + "px";
+  win.style.top = (40 + windowOffset) + "px";
 
   const taskItem = document.createElement("button");
   taskItem.textContent = title;
   taskItem.classList.add("task-item");
   taskItem.addEventListener("click", () => {
-    win.style.zIndex = ++topZIndex;
+    if (win.style.display === "none") {
+      win.style.display = "flex";
+    }
+    setActiveWindow(win, taskItem);
   });
   taskList.appendChild(taskItem);
 
   win.addEventListener("mousedown", () => {
-    win.style.zIndex = ++topZIndex;
+    setActiveWindow(win, taskItem);
   });
 
   const header = document.createElement("div");
@@ -134,17 +152,33 @@ function createWindow(title, width = 320, height = 220) {
 
   const titleSpan = document.createElement("span");
   titleSpan.textContent = title;
+  titleSpan.classList.add("window-title");
+
+  const controls = document.createElement("div");
+  controls.classList.add("window-controls");
+
+  const minBtn = document.createElement("button");
+  minBtn.textContent = "—";
+  minBtn.classList.add("win-btn", "min-btn");
+  minBtn.addEventListener("click", () => {
+    win.style.display = "none";
+    win.classList.remove("window-active");
+    taskItem.classList.remove("task-active");
+  });
 
   const closeBtn = document.createElement("button");
-  closeBtn.textContent = "X";
-  closeBtn.classList.add("close-btn");
+  closeBtn.textContent = "×";
+  closeBtn.classList.add("win-btn", "close-btn");
+
+  controls.appendChild(minBtn);
+  controls.appendChild(closeBtn);
 
   let isDragging = false;
   let offsetX = 0;
   let offsetY = 0;
 
   header.addEventListener("mousedown", (e) => {
-    if (e.target === closeBtn) return;
+    if (e.target.closest(".window-controls")) return;
     isDragging = true;
     offsetX = e.clientX - win.offsetLeft;
     offsetY = e.clientY - win.offsetTop;
@@ -174,10 +208,12 @@ function createWindow(title, width = 320, height = 220) {
   body.classList.add("window-body");
 
   header.appendChild(titleSpan);
-  header.appendChild(closeBtn);
+  header.appendChild(controls);
   win.appendChild(header);
   win.appendChild(body);
   desktop.appendChild(win);
+
+  setActiveWindow(win, taskItem);
 
   return body;
 }

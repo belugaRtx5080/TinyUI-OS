@@ -3,14 +3,44 @@ const TinyBridge = {
     core: "JS-Native",
     compute: "JS-Fallback"
   },
+  wasmExports: null,
 
-  runBenchmark(iterations = 1000000) {
-    const t0 = performance.now();
-    let acc = 0;
-    for (let i = 1; i <= iterations; i++) {
-      acc = (acc + (i * 7)) % 1000007;
+  async initWasm() {
+    try {
+      const response = await fetch("native/compute.wasm");
+      const bytes = await response.arrayBuffer();
+      const { instance } = await WebAssembly.instantiate(bytes, {});
+      this.wasmExports = instance.exports;
+      this.modules.compute = "C-Wasm";
+    } catch {
+      this.modules.compute = "JS-Fallback";
     }
+  },
+
+  runBenchmark(limit = 250000) {
+    const t0 = performance.now();
+    let primes = 0;
+
+    if (this.wasmExports && typeof this.wasmExports.c_benchmark === "function") {
+      primes = this.wasmExports.c_benchmark(limit);
+    } else {
+      for (let n = 2; n <= limit; n++) {
+        let isPrime = 1;
+        for (let d = 2; d * d <= n; d++) {
+          if (n % d === 0) {
+            isPrime = 0;
+            break;
+          }
+        }
+        if (isPrime) {
+          primes++;
+        }
+      }
+    }
+
     const ms = (performance.now() - t0).toFixed(2);
-    return { result: acc, timeMs: ms, backend: this.modules.compute };
+    return { result: primes, timeMs: ms, backend: this.modules.compute };
   }
 };
+
+TinyBridge.initWasm();
