@@ -1,25 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="UTF-8">
     <title>TinyUI OS</title>
     <link rel="stylesheet" href="boot/boot.css">
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-  <div id="boot-screen">
-    <h1>TinyUI OS</h1>
-    <p>v0.0.1</p>
-    <div class="boot-bar">
-    <div id="boot-fill"></div>
+    <div id="boot-screen">
+      <h1>TinyUI OS</h1>
+      <p>v0.0.1</p>
+      <div class="boot-bar">
+        <div id="boot-fill"></div>
+      </div>
     </div>
-  </div>
-  <div id="desktop">TinyUI OS</div>
-  <div id="taskbar">
-<button id="start-btn">Start</button>
-</div>
-<script src="js/ui.js"></script>
-<script src="js/apps/calculator.js"></script>
-<script src="js/kernel.js"></script>
-<script src="boot/bootloader.js"></script>
+    <div id="desktop">
+      <div id="desktop-logo">TinyUI OS</div>
+    </div>
+    <div id="taskbar">
+      <button id="start-btn">Start</button>
+      <button id="system-btn">System</button>
+    </div>
+    <script src="js/ui.js"></script>
+    <script src="js/apps/calculator.js"></script>
+    <script src="js/apps/ide.js"></script>
+    <script src="js/kernel.js"></script>
+    <script src="boot/bootloader.js"></script>
   </body>
 </html>

@@ -31,11 +31,31 @@ body {
   cursor: pointer;
 }
 
+#system-btn {
+  height: 28px;
+  padding: 0 14px;
+  margin-left: 6px;
+  cursor: pointer;
+}
+
 .start-menu {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 200px;
+  background-color: #252526;
+  color: white;
+  border: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+  z-index: 9000;
+}
+
+.system-menu {
+  position: absolute;
+  bottom: 0;
+  left: 68px;
+  width: 220px;
   background-color: #252526;
   color: white;
   border: 1px solid #3c3c3c;
@@ -51,6 +71,13 @@ body {
   font-size: 13px;
 }
 
+.sys-stats {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #9cdcfe;
+  border-bottom: 1px solid #3c3c3c;
+}
+
 .menu-item {
   background: transparent;
   color: white;
@@ -63,7 +90,6 @@ body {
 .menu-item:hover {
   background-color: #37373d;
 }
-
 
 .window {
   position: absolute;
@@ -110,7 +136,6 @@ body {
   padding: 8px;
 }
 
-
 .notes-area {
   width: 100%;
   height: 100%;
@@ -118,7 +143,6 @@ body {
   outline: none;
   resize: none;
 }
-
 
 .calc-display {
   width: 100%;
@@ -148,4 +172,48 @@ body {
 
 .calc-btn:hover {
   background-color: #e2e2e2;
+}
+
+.ide-toolbar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.ide-btn {
+  padding: 4px 10px;
+  cursor: pointer;
+  border: 1px solid #555555;
+  background-color: #333333;
+  color: white;
+  border-radius: 3px;
+}
+
+.ide-run {
+  background-color: #2e7d32;
+  border-color: #2e7d32;
+}
+
+.ide-editor {
+  flex: 1;
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  font-family: monospace;
+  font-size: 13px;
+  padding: 8px;
+  border: 1px solid #333333;
+  resize: none;
+  outline: none;
+}
+
+.ide-console {
+  height: 46px;
+  margin-top: 6px;
+  background-color: #111111;
+  color: #cccccc;
+  font-family: monospace;
+  font-size: 12px;
+  padding: 6px 8px;
+  overflow-y: auto;
+  border: 1px solid #333333;
 }
