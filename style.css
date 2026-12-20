@@ -17,6 +17,21 @@ body {
   padding: 10px;
 }
 
+#desktop-logo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 56px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.25);
+  user-select: none;
+  pointer-events: none;
+}
+
+
 #taskbar {
   height: 40px;
   background-color: #1e1e1e;
