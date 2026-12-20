@@ -30,5 +30,5 @@ window.addEventListener("load", () => {
 
   setTimeout(() => {
     bootScreen.remove();
-  }, 1);
+  }, 500);
 });

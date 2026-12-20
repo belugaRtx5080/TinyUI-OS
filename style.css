@@ -2,21 +2,43 @@ body {
   margin: 0;
   overflow: hidden;
 }
+
 #desktop {
   position: relative;
   background-color: blue;
   width: 100%;
   height: calc(100vh - 40px);
 }
+
 #taskbar {
   height: 40px;
   background-color: #1e1e1e;
 }
+
 .start-menu {
-position: absolute;
-bottom: 0;
-left: 0;
-height: 200px;
-background-color: #F0FFFF;
-width: 200px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 200px;
+  background-color: #F0FFFF;
+  width: 200px;
+}
+
+.window {
+  position: absolute;
+  top: 60px;
+  left: 60px;
+  width: 320px;
+  height: 220px;
+  background-color: white;
+  border: 1px solid #222222;
+}
+
+.window-header {
+  background-color: #222222;
+  color: white;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
