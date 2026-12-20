@@ -1,3 +1,8 @@
+* {
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
 body {
   margin: 0;
   overflow: hidden;
@@ -5,33 +10,73 @@ body {
 
 #desktop {
   position: relative;
-  background-color: blue;
+  background-color: #1b4f9c;
   width: 100%;
   height: calc(100vh - 40px);
+  color: white;
+  padding: 10px;
 }
 
 #taskbar {
   height: 40px;
   background-color: #1e1e1e;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+}
+
+#start-btn {
+  height: 28px;
+  padding: 0 14px;
+  cursor: pointer;
 }
 
 .start-menu {
   position: absolute;
   bottom: 0;
   left: 0;
-  height: 200px;
-  background-color: #F0FFFF;
   width: 200px;
+  background-color: #252526;
+  color: white;
+  border: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
+  z-index: 9000;
 }
+
+.start-menu-title {
+  padding: 8px 12px;
+  background-color: #181818;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.menu-item {
+  background: transparent;
+  color: white;
+  border: none;
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background-color: #37373d;
+}
+
 
 .window {
   position: absolute;
   top: 60px;
   left: 60px;
-  width: 320px;
-  height: 220px;
-  background-color: white;
+  background-color: #ffffff;
+  color: #111111;
   border: 1px solid #222222;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .window-header {
@@ -41,4 +86,66 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  cursor: grab;
+  user-select: none;
+}
+
+.window-header:active {
+  cursor: grabbing;
+}
+
+.close-btn {
+  background-color: #d9534f;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.window-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+}
+
+
+.notes-area {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+}
+
+
+.calc-display {
+  width: 100%;
+  height: 38px;
+  margin-bottom: 8px;
+  text-align: right;
+  font-size: 18px;
+  padding: 4px 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+}
+
+.calc-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.calc-btn {
+  font-size: 15px;
+  cursor: pointer;
+  border: 1px solid #cccccc;
+  background-color: #f4f4f4;
+  border-radius: 4px;
+}
+
+.calc-btn:hover {
+  background-color: #e2e2e2;
 }
