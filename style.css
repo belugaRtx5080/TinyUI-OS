@@ -419,3 +419,67 @@ body {
   border-radius: 6px;
   background-color: #ffffff;
 }
+
+.dos-status {
+  background-color: #11161d;
+  color: #58a6ff;
+  font-family: monospace;
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 4px 4px 0 0;
+  border: 1px solid #30363d;
+  border-bottom: none;
+}
+
+.dos-quickbar {
+  display: flex;
+  gap: 4px;
+  padding: 5px 8px;
+  background-color: #161b22;
+  border-left: 1px solid #30363d;
+  border-right: 1px solid #30363d;
+}
+
+.dos-qbtn {
+  background-color: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 11px;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.dos-qbtn:hover {
+  background-color: #30363d;
+  color: #ffffff;
+}
+
+.dos-screen {
+  flex: 1;
+  margin: 0;
+  padding: 10px;
+  background-color: #050805;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.15;
+  overflow: hidden;
+  outline: none;
+  border: 1px solid #30363d;
+  border-radius: 0 0 6px 6px;
+}
+
+.dos-green {
+  color: #33ff33;
+  text-shadow: 0 0 4px rgba(51, 255, 51, 0.35);
+}
+
+.dos-amber {
+  color: #ffb000;
+  text-shadow: 0 0 4px rgba(255, 176, 0, 0.35);
+}
+
+.dos-white {
+  color: #e6edf3;
+}

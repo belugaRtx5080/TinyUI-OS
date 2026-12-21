@@ -36,6 +36,16 @@ function createStartUI(text) {
   menuTitle.classList.add("start-menu-title");
   startMenu.appendChild(menuTitle);
 
+  const dosBtn = document.createElement("button");
+  dosBtn.textContent = "TinyUI DOS";
+  dosBtn.classList.add("menu-item");
+  dosBtn.addEventListener("click", () => {
+    if (typeof openTinyDOSApp === "function") {
+      openTinyDOSApp();
+    }
+    closeAllMenus();
+  });
+
   const browserBtn = document.createElement("button");
   browserBtn.textContent = "Browser";
   browserBtn.classList.add("menu-item");
@@ -76,6 +86,7 @@ function createStartUI(text) {
     closeAllMenus();
   });
 
+  startMenu.appendChild(dosBtn);
   startMenu.appendChild(browserBtn);
   startMenu.appendChild(ideBtn);
   startMenu.appendChild(notesBtn);
