@@ -36,6 +36,16 @@ function createStartUI(text) {
   menuTitle.classList.add("start-menu-title");
   startMenu.appendChild(menuTitle);
 
+  const browserBtn = document.createElement("button");
+  browserBtn.textContent = "Browser";
+  browserBtn.classList.add("menu-item");
+  browserBtn.addEventListener("click", () => {
+    if (typeof openBrowserApp === "function") {
+      openBrowserApp();
+    }
+    closeAllMenus();
+  });
+
   const ideBtn = document.createElement("button");
   ideBtn.textContent = "TinyIDE";
   ideBtn.classList.add("menu-item");
@@ -66,6 +76,7 @@ function createStartUI(text) {
     closeAllMenus();
   });
 
+  startMenu.appendChild(browserBtn);
   startMenu.appendChild(ideBtn);
   startMenu.appendChild(notesBtn);
   startMenu.appendChild(calcBtn);

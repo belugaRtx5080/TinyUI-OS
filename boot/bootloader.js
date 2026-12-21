@@ -7,10 +7,12 @@ function logBoot(msg) {
   console.log(`[ ${time} ] ${msg}`);
 }
 
+
 if (document.getElementById("desktop")) {
   logBoot("[ OK ] Mounted desktop filesystem");
   bootFill.style.width = "25%";
 }
+
 
 if (document.getElementById("taskbar")) {
   logBoot("[ OK ] Taskbar initialized");
@@ -28,5 +30,5 @@ window.addEventListener("load", () => {
 
   setTimeout(() => {
     bootScreen.remove();
-  }, 350);
+  }, 300);
 });

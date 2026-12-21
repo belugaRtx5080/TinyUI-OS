@@ -394,3 +394,28 @@ body {
   border-radius: 6px;
   background-color: #111111;
 }
+
+.browser-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.browser-url {
+  flex: 1;
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  outline: none;
+}
+
+.browser-frame {
+  flex: 1;
+  width: 100%;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background-color: #ffffff;
+}
